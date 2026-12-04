@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi alquiler | Keke Eventos</title>
+  <meta name="description" content="Revisa los ítems de tu alquiler, indica la fecha y el horario de tu evento, envía tu solicitud y consulta su estado.">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#rentalPage">Saltar al contenido</a>
+
+  <header class="site-header on-dark" data-header>
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Principal">
+      <div class="container">
+        <a class="navbar-brand brand" href="index.html"><img class="brand-logo" src="assets/brand/logo.png" alt="Keke Eventos" hidden><span>Keke Eventos</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html#categorias">Categorías</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#catalogo">Seguir explorando el catálogo</a></li>
+            <li class="nav-item">
+              <a class="nav-link active" href="alquiler.html" aria-current="page">Mi alquiler <span class="badge cart-badge" data-cart-count hidden>0</span><span class="visually-hidden"> ítems agregados</span></a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="cuenta.html" data-account-link>Ingresar</a></li>
+          </ul>
+          <button type="button" class="btn btn-gold" data-bs-toggle="offcanvas" data-bs-target="#chatPanel" aria-controls="chatPanel">Chat con el administrador</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="rentalPage">
+    <section class="page-head on-dark">
+      <div class="container">
+        <h1 class="page-title">Tu alquiler</h1>
+        <p class="mb-0 page-sub">Revisa tu lista, indica cuándo es el evento y envía la solicitud. El administrador la confirma por chat o por correo.</p>
+      </div>
+    </section>
+
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-7 order-2 order-lg-1">
+          <div id="rentalFormWrap">
+            <form id="rentalForm" novalidate>
+              <div id="rentalError" class="alert alert-keke" role="alert" hidden></div>
+              <div id="authGate" class="alert alert-keke d-flex flex-wrap align-items-center justify-content-between gap-2" hidden>
+                <span>Para enviar tu solicitud necesitas una cuenta con el correo confirmado.</span>
+                <a class="btn btn-navy btn-sm" href="cuenta.html?volver=alquiler.html">Ingresar o registrarme</a>
+              </div>
+
+              <fieldset class="form-block mb-4">
+                <legend>Fecha y horario del evento</legend>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="evDate">Fecha</label>
+                    <input class="form-control" type="date" id="evDate" required>
+                    <div class="invalid-feedback">Elige una fecha de hoy en adelante.</div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label" for="evStart">Hora de inicio</label>
+                    <input class="form-control" type="time" id="evStart" required>
+                    <div class="invalid-feedback">Indica la hora de inicio.</div>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label class="form-label" for="evEnd">Hora de fin</label>
+                    <input class="form-control" type="time" id="evEnd" required>
+                    <div class="invalid-feedback">Indica una hora de fin posterior a la de inicio.</div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-block">
+                <legend>Tus datos</legend>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="cName">Nombre completo</label>
+                    <input class="form-control" type="text" id="cName" required minlength="2" maxlength="80" autocomplete="name">
+                    <div class="invalid-feedback">Escribe tu nombre (mínimo 2 caracteres).</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="cEmail">Correo electrónico</label>
+                    <input class="form-control" type="email" id="cEmail" required readonly maxlength="120" autocomplete="email" aria-describedby="cEmailHelp">
+                    <div class="form-text" id="cEmailHelp">Usamos el correo de tu cuenta.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="cPhone">Teléfono o WhatsApp</label>
+                    <input class="form-control" type="tel" id="cPhone" required pattern="[0-9+()\s\-]{7,20}" maxlength="20" autocomplete="tel">
+                    <div class="invalid-feedback">Escribe un teléfono válido, solo números, +, paréntesis o guiones.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="cAddress">Dirección del evento</label>
+                    <input class="form-control" type="text" id="cAddress" required minlength="5" maxlength="160" autocomplete="street-address">
+                    <div class="invalid-feedback">Indica dónde será el evento.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="cNotes">Notas para el administrador (opcional)</label>
+                    <textarea class="form-control" id="cNotes" rows="3" maxlength="500" placeholder="Tema de la fiesta, número de invitados, accesos al local…"></textarea>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+
+          <div id="rentalSuccess" class="success-panel" tabindex="-1" role="status" hidden>
+            <h2>Solicitud enviada</h2>
+            <p>Tu código de solicitud es <strong id="successCode"></strong>. Guárdalo para consultarla más abajo. El administrador la revisará y te confirmará por chat o por correo.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-navy" data-bs-toggle="offcanvas" data-bs-target="#chatPanel" aria-controls="chatPanel">Escribir al administrador</button>
+              <a class="btn btn-outline-navy" href="index.html#catalogo">Hacer otro alquiler</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5 order-1 order-lg-2">
+          <aside class="summary-card" aria-labelledby="summaryTitle">
+            <h2 id="summaryTitle" class="summary-title">Ítems del alquiler</h2>
+            <div id="cartEmpty" class="empty-state">
+              <h3>Aún no agregaste nada</h3>
+              <p>Explora el catálogo y toca “Agregar al alquiler” en lo que necesites.</p>
+              <a class="btn btn-navy" href="index.html#catalogo">Ir al catálogo</a>
+            </div>
+            <ul id="cartList" class="cart-list" hidden></ul>
+            <div class="cart-total">
+              <span>Total estimado</span>
+              <strong id="cartTotal">S/ 0.00</strong>
+            </div>
+            <p class="small">El total final lo confirma el administrador según fecha, horario y ubicación.</p>
+            <button type="submit" form="rentalForm" id="submitRental" class="btn btn-gold btn-lg w-100" disabled>Enviar solicitud de alquiler</button>
+          </aside>
+        </div>
+      </div>
+
+      <section class="lookup" id="consulta" aria-labelledby="lookupTitle">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <h2 id="lookupTitle" class="section-title mb-0">Mis alquileres</h2>
+          <button type="button" class="btn btn-outline-navy" id="myRentalsReload" hidden>Actualizar</button>
+        </div>
+        <p id="lookupStatus" class="catalog-status" role="status" aria-live="polite"></p>
+        <div id="lookupResults" class="lookup-results"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand mb-1"><img class="brand-logo" src="assets/brand/logo.png" alt="Keke Eventos" hidden><span>Keke Eventos</span></p>
+        <p class="mb-0">Alquiler y animación para fiestas y eventos.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="index.html#categorias">Categorías</a>
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="alquiler.html">Mi alquiler</a>
+      </nav>
+      <p class="footer-note">¿Necesitas cambiar algo de tu solicitud? Escríbenos desde el botón de chat.</p>
+    </div>
+  </footer>
+
+  <aside class="offcanvas offcanvas-end chat-panel" tabindex="-1" id="chatPanel" aria-labelledby="chatTitle">
+    <div class="offcanvas-header on-dark">
+      <div>
+        <h2 class="offcanvas-title" id="chatTitle">Chat directo con el administrador</h2>
+        <p class="small mb-0">Pregunta por disponibilidad, precios o detalles de tu evento.</p>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar chat"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="chatError" class="alert alert-keke" role="alert" hidden></div>
+      <div id="chatMessages" class="chat-log" role="log" aria-live="polite" aria-label="Historial de mensajes"></div>
+      <form id="chatForm" novalidate>
+        <label class="form-label" for="chatName">Tu nombre</label>
+        <input class="form-control mb-2" type="text" id="chatName" maxlength="60" autocomplete="name">
+        <label class="form-label" for="chatText">Mensaje</label>
+        <textarea class="form-control mb-2" id="chatText" rows="3" maxlength="1000" placeholder="Escribe tu mensaje. Enter envía, Shift + Enter agrega una línea."></textarea>
+        <button type="submit" class="btn btn-navy w-100" id="chatSend">Enviar mensaje</button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="js/brand.js"></script>
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/nav-account.js"></script>
+  <script type="module" src="js/rental.js"></script>
+  <script type="module" src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nueva contraseña | Keke Eventos</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header on-dark" data-header>
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Principal">
+      <div class="container">
+        <a class="navbar-brand brand" href="index.html"><img class="brand-logo" src="assets/brand/logo.png" alt="Keke Eventos" hidden><span>Keke Eventos</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html#categorias">Categorías</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#catalogo">Seguir explorando el catálogo</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="alquiler.html">Mi alquiler <span class="badge cart-badge" data-cart-count hidden>0</span><span class="visually-hidden"> ítems agregados</span></a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="cuenta.html" data-account-link>Ingresar</a></li>
+          </ul>
+          <button type="button" class="btn btn-gold" data-bs-toggle="offcanvas" data-bs-target="#chatPanel" aria-controls="chatPanel">Chat con el administrador</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="page-head on-dark">
+      <div class="container">
+        <h1 class="page-title">Nueva contraseña</h1>
+        <p class="mb-0 page-sub">Elige una contraseña segura para tu cuenta.</p>
+      </div>
+    </section>
+
+    <div class="container py-5">
+      <div class="auth-card">
+        <div id="authError" class="alert alert-keke" role="alert" hidden></div>
+        <p id="viewLoading" class="mb-0" role="status">Comprobando el enlace…</p>
+
+        <div id="viewReset" hidden>
+          <form id="resetForm" novalidate>
+          <label class="form-label" for="newPassword">Nueva contraseña</label>
+          <input class="form-control mb-3" type="password" id="newPassword" required autocomplete="new-password" maxlength="72" aria-describedby="newRules">
+          <label class="form-label" for="newConfirm">Repite la nueva contraseña</label>
+          <input class="form-control mb-3" type="password" id="newConfirm" required autocomplete="new-password" maxlength="72">
+            <ul id="newRules" class="password-rules"></ul>
+            <button type="submit" class="btn btn-navy w-100">Guardar contraseña</button>
+          </form>
+        </div>
+
+        <div id="viewInvalid" hidden>
+          <h2 class="h4">Enlace no válido</h2>
+          <p>El enlace expiró, ya se usó o no abriste esta página desde el correo de recuperación.</p>
+          <a class="btn btn-navy w-100" href="cuenta.html#recuperar">Pedir un enlace nuevo</a>
+        </div>
+
+        <div id="viewDone" hidden>
+          <h2 class="h4">Contraseña actualizada</h2>
+          <p>Inicia sesión con tu nueva contraseña.</p>
+          <a class="btn btn-navy w-100" href="cuenta.html">Iniciar sesión</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand mb-1"><img class="brand-logo" src="assets/brand/logo.png" alt="Keke Eventos" hidden><span>Keke Eventos</span></p>
+        <p class="mb-0">Alquiler y animación para fiestas y eventos.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="index.html#categorias">Categorías</a>
+        <a href="index.html#catalogo">Catálogo</a>
+        <a href="alquiler.html">Mi alquiler</a>
+      </nav>
+      <p class="footer-note">¿Dudas sobre tu fecha? Escríbenos desde el botón de chat y te respondemos por ahí mismo.</p>
+    </div>
+  </footer>
+
+  <aside class="offcanvas offcanvas-end chat-panel" tabindex="-1" id="chatPanel" aria-labelledby="chatTitle">
+    <div class="offcanvas-header on-dark">
+      <div>
+        <h2 class="offcanvas-title" id="chatTitle">Chat directo con el administrador</h2>
+        <p class="small mb-0">Pregunta por disponibilidad, precios o detalles de tu evento.</p>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar chat"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="chatError" class="alert alert-keke" role="alert" hidden></div>
+      <div id="chatMessages" class="chat-log" role="log" aria-live="polite" aria-label="Historial de mensajes"></div>
+      <form id="chatForm" novalidate>
+        <label class="form-label" for="chatName">Tu nombre</label>
+        <input class="form-control mb-2" type="text" id="chatName" maxlength="60" autocomplete="name">
+        <label class="form-label" for="chatText">Mensaje</label>
+        <textarea class="form-control mb-2" id="chatText" rows="3" maxlength="1000" placeholder="Escribe tu mensaje. Enter envía, Shift + Enter agrega una línea."></textarea>
+        <button type="submit" class="btn btn-navy w-100" id="chatSend">Enviar mensaje</button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="js/brand.js"></script>
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/nav-account.js"></script>
+  <script type="module" src="js/restablecer.js"></script>
+  <script type="module" src="js/rental.js"></script>
+  <script type="module" src="js/chat.js"></script>
+</body>
+</html>
